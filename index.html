@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+<div class="quiz-container">
+    <h1>Simple Quiz</h1>
+
+    <h2 id="question">Question here</h2>
+
+    <div id="answers"></div>
+
+    <button onclick="nextQuestion()">Next</button>
+
+    <h3 id="score"></h3> 
+
+    <button id="restartBtn" onclick="restartQuiz()" style="display:none;">
+    Restart Quiz
+</button>
+</div>
+
+<script>
+let questions = [
+    {
+        question: "What is 2 + 2?",
+        answers: ["2", "3", "4", "5"],
+        correct: 2
+    },
+    {
+        question: "Capital of India?",
+        answers: ["Mumbai", "Delhi", "Pune", "Chennai"],
+        correct: 1
+    },
+    {
+        question: "HTML stands for?",
+        answers: ["Hyper Text Markup Language", "High Text Machine", "Hyper Tool", "None"],
+        correct: 0
+    }, 
+
+    {
+        question: "What is CSS full form?",
+        answers: ["Cascading Style Sheets", "coding of style", "cascading sheet style", "code css"],
+        correct: 0 
+    }
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuestion() {
+    let q = questions[index];
+    document.getElementById("question").innerText = q.question;
+
+    let answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach((ans, i) => {
+        let btn = document.createElement("button");
+        btn.innerText = ans;
+
+        btn.onclick = function () {
+            if (i === q.correct) {
+                score++;
+            }
+            nextQuestion();
+        };
+
+        answersDiv.appendChild(btn);
+    });
+}
+
+function nextQuestion() {
+    index++;
+
+    if (index < questions.length) {
+        loadQuestion();
+    } else {
+        document.getElementById("question").innerText = "Quiz Finished";
+        document.getElementById("answers").innerHTML = "";
+        document.querySelector("button").style.display = "none";
+
+        document.getElementById("score").innerText =
+            "Your Score: " + score + "/" + questions.length;
+            document.getElementById("restartBtn").style.display = "block";
+    }
+}
+
+loadQuestion(); 
+
+function restartQuiz() {
+    index = 0;
+    score = 0;
+
+    document.getElementById("restartBtn").style.display = "none";
+    document.querySelector("button").style.display = "block";
+
+    loadQuestion();
+}
+</script>
+
+</body>
+</html>
